@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "offrl"
+version = "0.1.0"
+description = "Offline reinforcement learning from scratch: BC, DQN, BCQ, CQL and IQL trained on fixed datasets from a stochastic gridworld, every learned policy scored exactly by solving the Bellman equations, and critic overestimation measured exactly."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "torch>=2.1", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+offrl = "offrl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
